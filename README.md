@@ -40,11 +40,28 @@ Solo lee. Genera en la carpeta de trabajo una carpeta `_informe` con:
 Crea `_informe\revision.html` y lo abre en tu navegador, **sin internet**:
 - **Verde** = nos la quedamos · **Rojo** = se borra (cuarentena) ·
   **Amarillo** = dudosa.
-- Pulsa cualquier foto para cambiar su decisión.
+- En los grupos de **duplicadas exactas** y **casi duplicadas**, las copias
+  aparecen lado a lado en una misma tarjeta de grupo. La copia principal se
+  ve más grande, en verde y con la etiqueta **SE QUEDA · PRINCIPAL**; las
+  copias descartadas aparecen a su lado con **SE BORRA**.
+- Si sales mejor en otra copia o prefieres otra versión, pulsa esa copia:
+  pasará a ser la principal que se queda y la anterior pasará
+  automáticamente a borrarse. Solo hay una principal por grupo.
+- En las **casi duplicadas**, el botón **Quedarse también** permite conservar
+  una copia adicional además de la principal, por si dos versiones merecen
+  quedarse. Las dos se exportarán como `conservar`.
+- Si el análisis detecta grupos solapados, cada foto se muestra en un solo
+  grupo visible: primero tienen prioridad las duplicadas exactas y después
+  las casi duplicadas con al menos dos fotos aún no asignadas.
+- Las fotos fuera de grupo conservan el comportamiento anterior: pulsa una
+  foto para cambiar su decisión.
 - Filtra por grupo (duplicadas, casi duplicadas, sospechosas, resto), busca
-  por nombre y mira los contadores con fotos y GB de cada columna.
+  por nombre y mira los contadores con fotos y GB de cada columna; se
+  actualizan al momento con cada cambio.
 - Al terminar, pulsa **Exportar órdenes**: descarga `ordenes.csv`, que debes
-  guardar dentro de `_informe`.
+  guardar dentro de `_informe`. El formato no cambia
+  (`relativa,accion,destino`): la copia elegida y cualquier «también» salen
+  como `conservar`, y las demás copias del grupo como `cuarentena`.
 
 ### 3. Aplicar — `3-aplicar-simulacion.bat` y `4-aplicar-real.bat`
 Primero en simulación: escribe en `_informe\registro_aplicar.txt` todo lo que
