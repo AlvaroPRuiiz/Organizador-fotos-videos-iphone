@@ -27,6 +27,11 @@ IGNORAR = {"_informe", "_Cuarentena", "Fotos organizadas"}
 try:
     from PIL import Image
     HAY_PILLOW = True
+    try:
+        from pillow_heif import register_heif_opener
+        register_heif_opener()  # activa las fotos HEIC del iPhone
+    except ImportError:
+        pass
 except ImportError:
     HAY_PILLOW = False
 
