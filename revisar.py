@@ -54,7 +54,7 @@ PLANTILLA = """<!DOCTYPE html>
  #contenido{padding:14px}
  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
  .card{background:#1c1c1c;border:3px solid #444;border-radius:10px;overflow:hidden;cursor:pointer}
- .card img{width:100%;height:150px;object-fit:cover;display:block;background:#000}
+ .card img{width:100%;height:190px;object-fit:contain;display:block;background:#000}
  .card .sinimg{height:150px;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px;padding:6px;text-align:center;box-sizing:border-box}
  .card .meta{padding:7px 8px;font-size:11px;color:#bbb;word-break:break-all;line-height:1.45}
  .card.quedarse{border-color:#22c55e}.card.borrar{border-color:#ef4444}.card.dudosa{border-color:#eab308}
@@ -70,7 +70,7 @@ PLANTILLA = """<!DOCTYPE html>
  .grupo-fotos .card img{height:175px}
  .grupo-fotos .card .sinimg{height:175px}
  .grupo-fotos .card.principal{flex:1.7 1 340px;min-width:315px;border-width:4px;box-shadow:0 0 0 2px #14532d,0 8px 24px rgba(0,0,0,.35)}
- .grupo-fotos .card.principal img{height:255px}
+ .grupo-fotos .card.principal img{height:300px}
  .grupo-fotos .card.principal .sinimg{height:255px}
  .grupo-fotos .card.principal .meta{font-size:12px}
  .acciones{padding:0 8px 9px;display:grid;gap:6px}
@@ -130,7 +130,7 @@ function alternarTambien(d){
 function crearTarjeta(d,enGrupo=false){
   const div=document.createElement("div");
   div.className="card "+d.estado+(d.rol==="principal"?" principal":"");
-  const imagen=d.thumb?`<img loading="lazy" src="${d.thumb}">`:`<div class="sinimg">${d.relativa}</div>`;
+  const imagen=d.thumb?`<a href="../${encodeURI(d.relativa)}" target="_blank" title="Ver la foto completa a tamaño real"><img loading="lazy" src="${d.thumb}"></a>`:`<div class="sinimg">${d.relativa}</div>`;
   div.innerHTML=imagen+`<div class="meta"><span class="badge">${d.grupo}</span> ${d.motivo||""}<br><span class="estado ${d.estado}">${etiqueta(d)}</span><br>${d.relativa}<br>${d.fecha} · ${fmtMB(d.mb)}</div>`;
   div.onclick=()=>{
     if(enGrupo) elegirPrincipal(d);
