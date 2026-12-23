@@ -34,6 +34,11 @@ import csv, os, sys, json
 try:
     from PIL import Image
     HAY_PILLOW = True
+    try:
+        from pillow_heif import register_heif_opener
+        register_heif_opener()  # activa las fotos HEIC del iPhone
+    except ImportError:
+        pass
 except ImportError:
     HAY_PILLOW = False
 
@@ -130,7 +135,7 @@ function alternarTambien(d){
 function crearTarjeta(d,enGrupo=false){
   const div=document.createElement("div");
   div.className="card "+d.estado+(d.rol==="principal"?" principal":"");
-  const imagen=d.thumb?`<a href="../${encodeURI(d.relativa)}" target="_blank" title="Ver la foto completa a tamaño real"><img loading="lazy" src="${d.thumb}"></a>`:`<div class="sinimg">${d.relativa}</div>`;
+  const imagen=d.thumb?`<a href="../${encodeURI(d.relativa)}" target="_blank" title="Ver la foto completa a tamaño real"><img loading="lazy" src="${d.thumb}"></a>`:`<a href="../${encodeURI(d.relativa)}" target="_blank" title="Abrir el archivo original"><div class="sinimg">${d.relativa}<br><br>Sin miniatura (vídeo o HEIC sin decodificar): pulsa para abrir el original</div></a>`;
   div.innerHTML=imagen+`<div class="meta"><span class="badge">${d.grupo}</span> ${d.motivo||""}<br><span class="estado ${d.estado}">${etiqueta(d)}</span><br>${d.relativa}<br>${d.fecha} · ${fmtMB(d.mb)}</div>`;
   div.onclick=()=>{
     if(enGrupo) elegirPrincipal(d);
