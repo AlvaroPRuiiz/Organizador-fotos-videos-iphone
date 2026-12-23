@@ -106,17 +106,21 @@ def huella_perceptual(ruta):
 
 
 def nitidez(ruta):
-    """Varianza del laplaciano aproximada: valores bajos = foto borrosa."""
+    """Varianza del laplaciano aproximada: valores bajos = foto borrosa.
+    Se redimensiona conservando el aspecto (lado largo 384) para no
+    penalizar retratos ni fotos con zonas lisas."""
     try:
         with Image.open(ruta) as im:
-            im = im.convert("L").resize((256, 256))
+            im = im.convert("L")
+            im.thumbnail((384, 384))
+            w, h = im.size
             px = list(im.getdata())
         vals = []
-        for y in range(1, 255):
-            for x in range(1, 255):
-                c = px[y * 256 + x]
-                vals.append(4 * c - px[y * 256 + x - 1] - px[y * 256 + x + 1]
-                            - px[(y - 1) * 256 + x] - px[(y + 1) * 256 + x])
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                c = px[y * w + x]
+                vals.append(4 * c - px[y * w + x - 1] - px[y * w + x + 1]
+                            - px[(y - 1) * w + x] - px[(y + 1) * w + x])
         media = sum(vals) / len(vals)
         return sum((v - media) ** 2 for v in vals) / len(vals)
     except Exception:
@@ -188,7 +192,7 @@ def main():
             nombre = a["nombre"].lower()
             n = nitidez(a["ruta"])
             motivos = []
-            if n is not None and n < 60:
+            if n is not None and n < 18:
                 motivos.append(f"posible_borrosa(nitidez={n:.0f})")
             if nombre.startswith("img_") and a["ruta"].lower().endswith(".png"):
                 motivos.append("posible_captura")
@@ -212,7 +216,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["grupo", "relativa", "fecha", "tam_mb"])
         for i, g in enumerate(casi, 1):
-            for a in sorted(g, key=lambda a: a["fecha"]):
+            for a in sorted(g, key=lambda a: -a["tam"]):
                 w.writerow([i, a["relativa"], a["fecha"].strftime("%Y-%m-%d %H:%M:%S"),
                             f"{a['tam'] / 1048576:.2f}"])
     with open(os.path.join(informe, "sospechosas.csv"), "w", newline="", encoding="utf-8") as f:
